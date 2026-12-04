@@ -15,7 +15,7 @@
 
 using namespace std;
 
-BankSystem::BankSystem(const vector<Customer>& customers,const vector<Account>& accounts, int nextCustomerID, int nextAccountID, int nextTransactionID) : nextCustomerID(0), nextAccountID(0), nextTransactionID(0) {
+BankSystem::BankSystem(const vector<Customer>& customers,const vector<Account>& accounts, int nextCustomerID, int nextAccountID, int nextTransactionID) : nextCustomerID(0), nextAccountID(0), nextTransactionID(0), filePath("bank_data.txt") {
     setNextCustomerID(nextCustomerID);
     setNextAccountID(nextAccountID);
     setNextTransactionID(nextTransactionID);

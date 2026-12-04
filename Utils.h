@@ -2,10 +2,9 @@
 #include <string>
 #include "Transaction.h"
 
-class Utils {
-    public:
-        static std::string formatAmount(long long amount);
-        static long long parseAmount(const std::string& amount);
-        static std::string toString(TransactionType type);
-        static TransactionType parseTransactionType(const std::string& transactionType);
-};
+namespace Utils {
+    std::string formatAmount(long long amount);
+    long long parseAmount(const std::string& amount);
+    std::string toString(TransactionType type);
+    TransactionType parseTransactionType(const std::string& transactionType);
+}

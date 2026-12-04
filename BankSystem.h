@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "string"
+#include <string>
 #include "Transaction.h"
 #include "Customer.h"
 #include "Account.h"
@@ -47,22 +47,5 @@ class BankSystem {
     const std::vector<Transaction>& getHistory(int customerId, int accountId);
     void save() const;
     void load();
-
-    //note трябва да направиш и меню и tostring но май да не е в banksystem
-    //Регистрация: менюто чете име и PIN → registerCustomer взема ID от nextCustomerId, създава Customer (конструкторът валидира и може да хвърли), добавя във вектора, увеличава брояча. Ред: първо създаваш обекта, чак после увеличаваш брояча, иначе при хвърляне губиш номер.
-    // Вход: login(id, pin) намира клиента и сравнява PIN. При провал хвърля. Съобщението за "няма такъв клиент" и "грешен PIN" най-добре да е едно и също, за да не подсказваш кои ID съществуват.
-    // Сметка: openAccount(customerId) проверява, че клиентът съществува, създава Account с баланс 0 и празна история.
-    // Депозит/теглене: намери сметката → checkOwnership → takeTransactionId() → извикай метода на Account. Account проверява останалото сам.
-
-    //Превод: най-важният поток.
-    // намери и двете сметки (хвърля, ако липсва някоя),
-    // провери собствеността на изпращащата,
-    // провери, че не са една и съща,
-    // вземи две ID-та за транзакции,
-    // направи копия на двете сметки,
-    // try { from.sendTransfer(...); to.receiveTransfer(...); }
-    // catch (...) { върни копията; throw; }
-    // при успех: save().
-    // Старт: load() → зарежда клиенти, сметки, истории и възстановява броячите (най-голямото съществуващо ID + 1). Изход/след всяка промяна: save().
 };
 
